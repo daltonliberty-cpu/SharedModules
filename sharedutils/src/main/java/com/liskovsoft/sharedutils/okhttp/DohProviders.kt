@@ -4,6 +4,7 @@ import okhttp3.HttpUrl
 import okhttp3.OkHttpClient
 import okhttp3.dnsoverhttps.DnsOverHttps
 import java.net.InetAddress
+import java.net.URI
 import java.net.UnknownHostException
 import java.util.ArrayList
 
