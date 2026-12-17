@@ -86,7 +86,15 @@ object DohProviders {
 
     internal fun parseUrl(s: String): HttpUrl {
 
-        return HttpUrl.get(s)
+        val uri = URI(s)
+        val path = uri.rawPath?.takeIf { it.isNotEmpty() } ?: "/"
+        return HttpUrl.Builder()
+            .scheme(uri.scheme)
+            .host(uri.host)
+            .apply { if (uri.port != -1) port(uri.port) }
+            .encodedPath(path)
+            .encodedQuery(uri.rawQuery)
+            .build()
     }
 
     private fun getByIp(host: String): InetAddress {
