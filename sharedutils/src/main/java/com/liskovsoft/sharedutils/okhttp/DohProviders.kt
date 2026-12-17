@@ -86,7 +86,7 @@ object DohProviders {
 
     internal fun parseUrl(s: String): HttpUrl {
 
-        return HttpUrl.parse(s) ?: throw NullPointerException("unable to parse url")
+        return s.toHttpUrl()
     }
 
     private fun getByIp(host: String): InetAddress {
